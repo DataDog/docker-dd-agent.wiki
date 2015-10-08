@@ -7,9 +7,16 @@ The purpose of this document is to explain how to enable these features, and to 
 
 ## --privileged
 
+>By default, Docker containers are “unprivileged” and cannot, for example, run a Docker daemon inside a Docker container. This is because by default a container is not allowed to access any devices, but a “privileged” container is given access to all devices
+>
 >When the operator executes docker run `--privileged`, Docker will enable to access to all devices on the host as well as set some configuration in AppArmor or SELinux to allow the container nearly all the same access to the host as processes running outside containers on the host. Additional information about running with `--privileged` is available on the Docker Blog.
 >
 > <cite>Docker documentation</cite>
+
+The `--privileged` switch gives a lot more power to the container. Without it root privilege in the container is quite limited (`mount` operations are forbidden, access to raw sockets is denied, etc.), but this flag lifts all the limitations enforced by the device cgroup controller, and gives all capabilities to the container. In other words, the container can then do almost everything that the host can do.
+
+It should therefore be used with caution. It is only necessary to use it in specific cases with the Datadog agent container, and it should be avoided when possible.
+
 
 ## --net=host
 
@@ -26,6 +33,10 @@ The purpose of this document is to explain how to enable these features, and to 
 >
 > <cite>Docker documentation</cite>
 
-This parameter will share the process table of the host with the container. Processes running on the host would be visible to the container - running `ps -e` will illustrate that - and processes *inside* the container could interact with them, and kill some them.
+This parameter will share the process table of the host with the container. Processes running on the host would be visible to the container - running `ps -e` will illustrate that - and processes *inside* the container could interact with them.
+
+This feature is useful in case some interesting processes are running on the host and they need to be monitored. In this case the process check running in the agent container will be able to collect metrics about them since the container processes belong to the same process tree as the host's.
+
+The issue is that sharing the same process table gives more power over the host to the container than needed, and raises security issues as processes running in the container could kill and/or tamper with some of the processes running on the host.
 
 **Note**: If the container is also running with `--privileged`, the security issue gets even more serious.
