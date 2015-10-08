@@ -1,7 +1,7 @@
 # Docker run options
 
 `docker run` offers a few configuration options that can be enabled to share data with the container.
-While these options can be interesting for monitoring purpose (eg. process tree, network stack), they can represent a security threat if available in the container with root access.
+While these options can be interesting for monitoring purpose (eg. process tree, network stack), they can represent a security threat if available in the container.
 
 The purpose of this document is to explain how and why to enable these options, and to warn about the risks of doing so.
 
@@ -26,7 +26,7 @@ It should therefore be used with caution. It is only necessary to use it in spec
 >
 > <cite>Docker documentation</cite>
 
-This option is useful to collect fine grained network metrics about what happens on the host, and in other containers depending on their own configuration. It would for example allow to collect stats about all network interfaces and not just the general network stats about docker. However the container would have more power over the host than we think is right.
+This option is useful to collect fine grained network metrics about what happens on the host, and in other containers depending on their own configuration. It would for example allow to collect stats about all network interfaces and not just the general network stats about docker. However the container would have more power over the host than what we think is right.
 
 ## --pid=host
 >In certain cases you want your container to share the host’s process namespace, basically allowing processes within the container to see all of the processes on the system.
