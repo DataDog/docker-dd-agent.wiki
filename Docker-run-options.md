@@ -1,7 +1,7 @@
 # Docker run options
 
 `docker run` offers a few configuration options that can be enabled to share data with the container.
-While these options can be interesting for monitoring purpose (eg. process tree, network stack), they can represent a security threat if available in the container.
+While these options can be interesting for monitoring purpose (eg. sharing the process tree, the network stack, etc.), they can represent a security threat if available in the container.
 
 The purpose of this document is to explain how and why to enable these options, and to warn about the risks of doing so.
 
